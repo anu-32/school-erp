@@ -1,0 +1,8 @@
+package com.erp.school_erp.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.erp.school_erp.entity.Fee;
+
+public interface FeeRepository extends JpaRepository<Fee, Long> {
+
+}
