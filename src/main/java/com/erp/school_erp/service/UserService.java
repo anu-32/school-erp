@@ -62,4 +62,19 @@ public class UserService {
 
         return "Invalid Password";
     }
+    public String loginAndGenerateToken(LoginRequest request) {
+
+        User user = repository.findByUsername(request.getUsername());
+
+        if (user == null) {
+            return "User Not Found";
+        }
+
+        if (user.getPassword().equals(request.getPassword())) {
+            return com.erp.school_erp.security.JwtUtil
+                    .generateToken(user.getUsername());
+        }
+
+        return "Invalid Password";
+    }
 }

@@ -7,6 +7,8 @@ import com.erp.school_erp.dto.LoginRequest;
 
 import com.erp.school_erp.entity.User;
 import com.erp.school_erp.service.UserService;
+import org.springframework.http.ResponseEntity;
+
 
 @RestController
 @RequestMapping("/users")
@@ -43,9 +45,13 @@ public class UserController {
         service.deleteUser(id);
         return "User Deleted Successfully";
     }
+    
     @PostMapping("/login")
-    public String login(@RequestBody LoginRequest request) {
+    public ResponseEntity<?> login(
+            @RequestBody LoginRequest request) {
 
-        return service.login(request);
+        String result = service.loginAndGenerateToken(request);
+
+        return ResponseEntity.ok(result);
     }
 }
