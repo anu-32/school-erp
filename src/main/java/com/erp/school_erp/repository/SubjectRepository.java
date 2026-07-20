@@ -7,4 +7,6 @@ import com.erp.school_erp.entity.Subject;
 
 public interface SubjectRepository extends JpaRepository<Subject, Long>{
 	List<Subject> findBySubjectName(String subjectName);
+	List<Subject> findByTeacherTeacherId(Long teacherId);
+	List<Subject> findByClassRoomClassId(Long classId);
 }

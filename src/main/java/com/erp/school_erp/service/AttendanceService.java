@@ -54,4 +54,7 @@ public class AttendanceService {
     public void deleteAttendance(Long id) {
         repository.deleteById(id);
     }
+    public List<Attendance> getAttendanceByStudentId(Long studentId) {
+        return repository.findByStudentStudentId(studentId);
+    }
 }

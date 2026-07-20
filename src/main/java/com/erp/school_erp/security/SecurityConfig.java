@@ -7,7 +7,6 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 
-
 @Configuration
 public class SecurityConfig {
 
@@ -26,7 +25,15 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/users/login",
                                 "/swagger-ui/**",
-                                "/v3/api-docs/**")
+                                "/v3/api-docs/**",
+                                "/parents/**",
+                                "/reports/**",
+                                "/fees/**",
+                                "/attendance/**",
+                                "/timetables/**",
+                                "/subjects/**",
+                                "/syllabus/**",
+                                "/parents/**")
                         .permitAll()
                         .anyRequest()
                         .authenticated())

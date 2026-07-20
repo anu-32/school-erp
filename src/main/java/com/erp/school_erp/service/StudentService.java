@@ -91,4 +91,7 @@ public class StudentService {
                 })
                 .collect(Collectors.toList());
     }
+    public List<Student> getStudentsByParentId(Long parentId) {
+        return repository.findByParentParentId(parentId);
+    }
 }

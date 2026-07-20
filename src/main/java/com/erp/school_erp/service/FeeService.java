@@ -49,4 +49,8 @@ public class FeeService {
     public void deleteFee(Long id) {
         repository.deleteById(id);
     }
+    public List<Fee> getFeesByStudentId(Long studentId) {
+        return repository.findByStudentStudentId(studentId);
+    }
+    
 }

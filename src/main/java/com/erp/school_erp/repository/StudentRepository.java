@@ -7,4 +7,5 @@ import java.util.List;
 public interface StudentRepository extends JpaRepository<Student, Long> {
 
 	List<Student> findByStudentName(String studentName);
+	List<Student> findByParentParentId(Long parentId);
 }

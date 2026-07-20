@@ -51,4 +51,10 @@ public class AttendanceController {
         service.deleteAttendance(id);
         return "Attendance Deleted Successfully";
     }
+    @GetMapping("/student/{studentId}")
+    public List<Attendance> getAttendanceByStudentId(
+            @PathVariable Long studentId) {
+
+        return service.getAttendanceByStudentId(studentId);
+    }
 }

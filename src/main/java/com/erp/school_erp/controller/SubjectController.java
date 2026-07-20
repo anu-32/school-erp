@@ -53,4 +53,10 @@ public class SubjectController {
     public List<SubjectDTO> getSubjectDTOs() {
         return service.getAllSubjectDTOs();
     }
+    @GetMapping("/class/{classId}")
+    public List<Subject> getSubjectsByClassId(
+            @PathVariable Long classId) {
+
+        return service.getSubjectsByClassId(classId);
+    }    
 }

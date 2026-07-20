@@ -69,4 +69,7 @@ public class SubjectService {
                 })
                 .collect(Collectors.toList());
     }
+    public List<Subject> getSubjectsByClassId(Long classId) {
+        return repository.findByClassRoomClassId(classId);
+    }
 }

@@ -1,4 +1,6 @@
 package com.erp.school_erp.entity;
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,6 +10,8 @@ import jakarta.persistence.Table;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.JoinColumn;
 
+import com.erp.school_erp.entity.ClassRoom;
+
 
 @Entity
 @Table(name="subjects")
@@ -16,6 +20,10 @@ public class Subject {
 	@ManyToOne
 	@JoinColumn(name = "teacher_id")
 	private Teacher teacher;
+	
+	@ManyToOne
+	@JoinColumn(name = "class_id")
+	private ClassRoom classRoom;
 
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -62,6 +70,12 @@ public class Subject {
 	public void setTeacher(Teacher teacher) {
 	    this.teacher = teacher;
 	}
-	
+	public ClassRoom getClassRoom() {
+	    return classRoom;
+	}
+
+	public void setClassRoom(ClassRoom classRoom) {
+	    this.classRoom = classRoom;
+	}
 	
 }

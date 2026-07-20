@@ -43,4 +43,10 @@ public class FeeController {
         service.deleteFee(id);
         return "Fee Deleted Successfully";
     }
+    @GetMapping("/student/{studentId}")
+    public List<Fee> getFeesByStudentId(
+            @PathVariable Long studentId) {
+
+        return service.getFeesByStudentId(studentId);
+    }
 }

@@ -50,4 +50,7 @@ public class TimetableService {
     public void deleteTimetable(Long id) {
         repository.deleteById(id);
     }
+    public List<Timetable> getTimetableByClassId(Long classId) {
+        return repository.findByClassRoomClassId(classId);
+    }
 }

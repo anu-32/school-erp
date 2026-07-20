@@ -43,4 +43,10 @@ public class TimetableController {
         service.deleteTimetable(id);
         return "Timetable Deleted Successfully";
     }
+    @GetMapping("/class/{classId}")
+    public List<Timetable> getTimetableByClassId(
+            @PathVariable Long classId) {
+
+        return service.getTimetableByClassId(classId);
+    }
 }

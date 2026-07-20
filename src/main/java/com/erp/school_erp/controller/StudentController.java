@@ -70,4 +70,10 @@ public class StudentController {
     public List<StudentDTO> getStudentDTOs() {
         return service.getAllStudentDTOs();
     }
+    @GetMapping("/parent/{parentId}")
+    public List<Student> getStudentsByParentId(
+            @PathVariable Long parentId) {
+
+        return service.getStudentsByParentId(parentId);
+    }
 }

@@ -1,5 +1,7 @@
 package com.erp.school_erp.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 
@@ -11,11 +13,17 @@ import jakarta.persistence.JoinColumn;
 @Table(name="students")
 public class Student {
 
+	@JsonIgnore
+	@ManyToOne
+	@JoinColumn(name="parent_id")
+	private Parent parent;
 	
 	
 	@ManyToOne
 	@JoinColumn(name = "class_id")
 	private ClassRoom classRoom;
+	
+	
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long studentId;
@@ -98,5 +106,12 @@ public class Student {
 
     public void setClassRoom(ClassRoom classRoom) {
         this.classRoom = classRoom;
+    }
+    public Parent getParent() {
+        return parent;
+    }
+
+    public void setParent(Parent parent) {
+        this.parent = parent;
     }
 }
