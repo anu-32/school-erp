@@ -16,7 +16,10 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(
                 ex.getMessage(),
                 HttpStatus.NOT_FOUND);
-    }
+            }
+    
+    
+    
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<String> handleException(

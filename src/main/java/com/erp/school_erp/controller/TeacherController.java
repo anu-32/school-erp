@@ -2,6 +2,7 @@ package com.erp.school_erp.controller;
 
 import java.util.List;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.erp.school_erp.entity.Teacher;
@@ -18,6 +19,8 @@ public class TeacherController {
         this.service = service;
     }
 
+    //@PreAuthorize("hasRole('TEACHER')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN','SCHOOL_ADMIN')")
     @PostMapping
     public Teacher saveTeacher(@RequestBody Teacher teacher) {
         return service.saveTeacher(teacher);

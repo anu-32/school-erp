@@ -2,6 +2,7 @@ package com.erp.school_erp.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.erp.school_erp.entity.Notice;
@@ -38,9 +39,14 @@ public class NoticeController {
         return service.updateNotice(id, notice);
     }
 
-    @DeleteMapping("/{id}")
-    public String deleteNotice(@PathVariable Long id) {
-        service.deleteNotice(id);
-        return "Notice Deleted Successfully";
-    }
+     // ==========================
+ // Delete Notice
+ // ==========================
+ @DeleteMapping("/{id}")
+ public ResponseEntity<Void> deleteNotice(@PathVariable Long id) {
+
+     service.deleteNotice(id);
+
+     return ResponseEntity.noContent().build();
+ }
 }

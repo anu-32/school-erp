@@ -2,6 +2,7 @@ package com.erp.school_erp.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.erp.school_erp.entity.ClassRoom;
@@ -39,8 +40,12 @@ public class ClassRoomController {
     }
 
     @DeleteMapping("/{id}")
-    public String deleteClassRoom(@PathVariable Long id) {
+    public ResponseEntity<?> deleteClassRoom(@PathVariable Long id) {
+
         service.deleteClassRoom(id);
-        return "ClassRoom Deleted Successfully";
+
+        return ResponseEntity.ok(
+            "ClassRoom Deactivated Successfully"
+        );
     }
 }

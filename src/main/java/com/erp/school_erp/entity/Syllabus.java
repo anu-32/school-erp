@@ -20,7 +20,7 @@ public class Syllabus {
 	 private String status;
 	  
 	 @ManyToOne
-	 @JoinColumn(name="class-Id")
+	 @JoinColumn(name="class_Id")
 	 private ClassRoom classRoom;
 	 
 	 public Long getSyllabusId() {

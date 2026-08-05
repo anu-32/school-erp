@@ -1,7 +1,9 @@
 package com.erp.school_erp.controller;
 
 import java.util.List;
+import java.util.Map;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.erp.school_erp.entity.ExamResult;
@@ -17,6 +19,7 @@ public class ExamResultController {
         this.service = service;
     }
 
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN','TEACHER')")
     @PostMapping
     public ExamResult saveExamResult(@RequestBody ExamResult result) {
         return service.saveExamResult(result);
@@ -39,8 +42,10 @@ public class ExamResultController {
     }
 
     @DeleteMapping("/{id}")
-    public String deleteExamResult(@PathVariable Long id) {
+    public Map<String, String> deleteExamResult(@PathVariable Long id) {
+
         service.deleteExamResult(id);
-        return "Exam Result Deleted Successfully";
+
+        return Map.of("message", "Exam Result Deleted Successfully");
     }
 }

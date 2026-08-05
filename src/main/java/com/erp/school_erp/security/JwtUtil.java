@@ -4,6 +4,8 @@ import java.util.Date;
 
 import javax.crypto.SecretKey;
 
+import com.erp.school_erp.entity.User;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -16,13 +18,14 @@ public class JwtUtil {
     private static final SecretKey key =
             Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
 
-    public static String generateToken(String username) {
+    public String generateToken(User user) {
 
         return Jwts.builder()
-                .subject(username)
-                .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + 86400000))
-                .signWith(key)
+                .setSubject(user.getUsername())
+                .claim("role", user.getRole().getName())
+                .setIssuedAt(new Date())
+                .setExpiration(new Date(System.currentTimeMillis() + 1000L * 60 * 60 * 24 * 365 * 10))
+                .signWith(getKey())
                 .compact();
     }
 
@@ -42,5 +45,9 @@ public class JwtUtil {
         String extractedUsername = extractUsername(token);
 
         return extractedUsername.equals(username);
+    }
+    
+    private static SecretKey getKey() {
+        return key;
     }
 }

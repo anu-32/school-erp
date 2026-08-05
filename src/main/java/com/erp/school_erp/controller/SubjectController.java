@@ -2,6 +2,7 @@ package com.erp.school_erp.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.erp.school_erp.entity.Subject;
@@ -39,9 +40,11 @@ public class SubjectController {
     }
 
     @DeleteMapping("/{id}")
-    public String deleteSubject(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteSubject(@PathVariable Long id) {
+
         service.deleteSubject(id);
-        return "Subject Deleted Successfully";
+
+        return ResponseEntity.noContent().build();
     }
     @GetMapping("/name/{subjectName}")
     public List<Subject> getSubjectByName(

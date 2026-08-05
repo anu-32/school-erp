@@ -16,44 +16,53 @@ public class AttendanceService {
         this.repository = repository;
     }
 
+    // Save Attendance
     public Attendance saveAttendance(Attendance attendance) {
         return repository.save(attendance);
     }
 
+    // Get All Attendance
     public List<Attendance> getAllAttendance() {
         return repository.findAll();
     }
 
+    // Get Attendance By ID
     public Attendance getAttendanceById(Long id) {
-        return repository.findById(id).orElse(null);
+        return repository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Attendance not found"));
     }
 
-    public Attendance updateAttendance(Long id,
-                                       Attendance attendance) {
+    // Update Attendance
+    public Attendance updateAttendance(Long id, Attendance attendance) {
 
-        Attendance existingAttendance =
-                repository.findById(id).orElse(null);
+        Attendance existingAttendance = repository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Attendance not found"));
 
-        if(existingAttendance != null) {
+        existingAttendance.setAttendanceDate(
+                attendance.getAttendanceDate());
 
-            existingAttendance.setAttendanceDate(
-                    attendance.getAttendanceDate());
+        existingAttendance.setStatus(
+                attendance.getStatus());
 
-            existingAttendance.setStatus(
-                    attendance.getStatus());
+        existingAttendance.setStudent(
+                attendance.getStudent());
 
-            existingAttendance.setStudent(
-                    attendance.getStudent());
-
-            return repository.save(existingAttendance);
-        }
-
-        return null;
+        return repository.save(existingAttendance);
     }
 
+    // Delete Attendance
     public void deleteAttendance(Long id) {
-        repository.deleteById(id);
+
+        Attendance attendance = repository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Attendance not found"));
+
+        repository.delete(attendance);
     }
+
+    // Get Attendance By Student
     public List<Attendance> getAttendanceByStudentId(Long studentId) {
         return repository.findByStudentStudentId(studentId);
     }

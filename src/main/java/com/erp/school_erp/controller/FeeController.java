@@ -2,6 +2,8 @@ package com.erp.school_erp.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.erp.school_erp.entity.Fee;
@@ -37,12 +39,15 @@ public class FeeController {
                          @RequestBody Fee fee) {
         return service.updateFee(id, fee);
     }
-
+        
     @DeleteMapping("/{id}")
-    public String deleteFee(@PathVariable Long id) {
+    public ResponseEntity<String> deleteFee(@PathVariable Long id) {
+
         service.deleteFee(id);
-        return "Fee Deleted Successfully";
+
+        return new ResponseEntity<>("Fee Deleted Successfully", HttpStatus.OK);
     }
+    
     @GetMapping("/student/{studentId}")
     public List<Fee> getFeesByStudentId(
             @PathVariable Long studentId) {

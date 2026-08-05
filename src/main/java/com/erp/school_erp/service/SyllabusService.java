@@ -45,7 +45,12 @@ public class SyllabusService {
     }
 
     public void deleteSyllabus(Long id) {
-        repository.deleteById(id);
+
+        Syllabus syllabus = repository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Syllabus not found"));
+
+        repository.delete(syllabus);
     }
 
     public List<Syllabus> getSyllabusByClassId(Long classId) {

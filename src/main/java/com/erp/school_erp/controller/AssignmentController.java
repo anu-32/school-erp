@@ -1,7 +1,9 @@
 package com.erp.school_erp.controller;
 
 import java.util.List;
+import java.util.Map;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.erp.school_erp.entity.Assignment;
@@ -38,9 +40,13 @@ public class AssignmentController {
         return service.updateAssignment(id, assignment);
     }
 
-    @DeleteMapping("/{id}")
-    public String deleteAssignment(@PathVariable Long id) {
+   @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteAssignment(@PathVariable Long id) {
+
         service.deleteAssignment(id);
-        return "Assignment Deleted Successfully";
+
+        return ResponseEntity.ok(
+            Map.of("message", "Assignment Deleted Successfully")
+        );
     }
 }

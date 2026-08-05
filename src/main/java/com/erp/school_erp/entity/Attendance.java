@@ -1,5 +1,7 @@
 package com.erp.school_erp.entity;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -14,8 +16,8 @@ public class Attendance {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long attendanceId;
 
-    private String attendanceDate;
-
+    private LocalDate attendanceDate;
+    
     private String status;
 
     public Long getAttendanceId() {
@@ -23,7 +25,7 @@ public class Attendance {
     }
 
     public void setAttendanceId(Long attendanceId) {
-
+    	this.attendanceId = attendanceId;
     }
 
 	public Student getStudent() {
@@ -34,11 +36,11 @@ public class Attendance {
 		this.student = student;
 	}
 
-	public String getAttendanceDate() {
+	public LocalDate getAttendanceDate() {
 		return attendanceDate;
 	}
 
-	public void setAttendanceDate(String attendanceDate) {
+	public void setAttendanceDate(LocalDate attendanceDate) {
 		this.attendanceDate = attendanceDate;
 	}
 

@@ -10,6 +10,7 @@ public class Timetable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long timetableId;
 
+    @Column(name = "day_name")
     private String day;
 
     private String periodTime;

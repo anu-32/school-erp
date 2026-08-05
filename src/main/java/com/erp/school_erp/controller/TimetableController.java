@@ -1,7 +1,9 @@
 package com.erp.school_erp.controller;
 
 import java.util.List;
+import java.util.Map;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.erp.school_erp.entity.Timetable;
@@ -23,8 +25,27 @@ public class TimetableController {
     }
 
     @GetMapping
-    public List<Timetable> getAllTimetables() {
+    /*public List<Timetable> getAllTimetables() {
         return service.getAllTimetables();
+    }*/
+    public List<Timetable> getAllTimetables() {
+
+        List<Timetable> list = service.getAllTimetables();
+
+        for (Timetable t : list) {
+
+            System.out.println("--------------------------------");
+            System.out.println("Timetable ID : " + t.getTimetableId());
+
+            if (t.getSubject() != null) {
+                System.out.println("Subject ID   : " + t.getSubject().getSubjectId());
+                System.out.println("Subject Name : " + t.getSubject().getSubjectName());
+            } else {
+                System.out.println("Subject is NULL");
+            }
+        }
+
+        return list;
     }
 
     @GetMapping("/{id}")
@@ -39,9 +60,13 @@ public class TimetableController {
     }
 
     @DeleteMapping("/{id}")
-    public String deleteTimetable(@PathVariable Long id) {
+    public ResponseEntity<?> deleteTimetable(@PathVariable Long id) {
+
         service.deleteTimetable(id);
-        return "Timetable Deleted Successfully";
+
+        return ResponseEntity.ok(
+            Map.of("message", "Timetable Deleted Successfully")
+        );
     }
     @GetMapping("/class/{classId}")
     public List<Timetable> getTimetableByClassId(

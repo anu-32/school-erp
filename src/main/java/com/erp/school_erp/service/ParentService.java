@@ -57,8 +57,20 @@ public class ParentService {
 
 
     // Delete Parent
+   // public void deleteParent(Long id) {
+
+     //   repository.deleteById(id);
+    //}
+    
     public void deleteParent(Long id) {
 
-        repository.deleteById(id);
+        Parent parent = getParentById(id);
+
+        if (!parent.getStudents().isEmpty()) {
+            throw new RuntimeException(
+                    "Cannot delete parent because students are assigned.");
+        }
+
+        repository.delete(parent);
     }
 }

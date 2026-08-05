@@ -47,6 +47,10 @@ public class FeeService {
     }
 
     public void deleteFee(Long id) {
+    	if (!repository.existsById(id)) {
+            throw new RuntimeException("Fee not found");
+        }
+    	
         repository.deleteById(id);
     }
     public List<Fee> getFeesByStudentId(Long studentId) {

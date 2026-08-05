@@ -8,5 +8,5 @@ import com.erp.school_erp.entity.Attendance;
 public interface AttendanceRepository
         extends JpaRepository<Attendance, Long> {
 	List<Attendance> findByStudentStudentId(Long studentId);
-
+	long countByStatus(String status);
 }

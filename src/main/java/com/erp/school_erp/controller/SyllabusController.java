@@ -2,6 +2,7 @@ package com.erp.school_erp.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.erp.school_erp.entity.Syllabus;
@@ -41,10 +42,11 @@ public class SyllabusController {
     }
 
     @DeleteMapping("/{id}")
-    public String deleteSyllabus(@PathVariable Long id) {
+    public ResponseEntity<Void> deleteSyllabus(@PathVariable Long id) {
 
         service.deleteSyllabus(id);
-        return "Syllabus Deleted Successfully";
+
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/class/{classId}")

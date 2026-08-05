@@ -18,11 +18,11 @@ import com.erp.school_erp.entity.ClassRoom;
 public class Subject {
 	
 	@ManyToOne
-	@JoinColumn(name = "teacher_id")
+	@JoinColumn(name = "teacher_id",nullable = false)
 	private Teacher teacher;
 	
 	@ManyToOne
-	@JoinColumn(name = "class_id")
+	@JoinColumn(name = "class_id",nullable = false)
 	private ClassRoom classRoom;
 
 	@Id

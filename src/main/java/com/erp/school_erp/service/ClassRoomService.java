@@ -47,6 +47,11 @@ public class ClassRoomService {
     }
 
     public void deleteClassRoom(Long id) {
-        repository.deleteById(id);
+
+        ClassRoom classRoom = getClassRoomById(id);
+
+        classRoom.setStatus("INACTIVE");
+
+        repository.save(classRoom);
     }
 }

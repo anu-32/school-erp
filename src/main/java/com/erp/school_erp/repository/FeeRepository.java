@@ -7,5 +7,7 @@ import com.erp.school_erp.entity.Fee;
 
 public interface FeeRepository extends JpaRepository<Fee, Long> {
     List<Fee> findByStudentStudentId(Long studentId);
-
+    long countByPaymentStatus(String paymentStatus);
+    
+    List<Fee> findByPaymentStatus(String paymentStatus);
 }

@@ -1,49 +1,100 @@
 package com.erp.school_erp.entity;
 
-	import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
-	@Entity
-	@Table(name = "school")
-	public class School {
+import jakarta.persistence.*;
 
-	    @Id
-	    @GeneratedValue(strategy = GenerationType.IDENTITY)
-	    private Long schoolId;
+@Entity
+@Table(name = "school")
+public class School {
 
-	    private String schoolName;
-	    private String address;
-	    private String status;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long schoolId;
 
-	    public Long getSchoolId() {
-	        return schoolId;
-	    }
+    private String schoolName;
 
-	    public void setSchoolId(Long schoolId) {
-	        this.schoolId = schoolId;
-	    }
+    private String address;
 
-	    public String getSchoolName() {
-	        return schoolName;
-	    }
+    private String email;
 
-	    public void setSchoolName(String schoolName) {
-	        this.schoolName = schoolName;
-	    }
+    private String phoneNumber;
 
-	    public String getAddress() {
-	        return address;
-	    }
+    private String status;
 
-	    public void setAddress(String address) {
-	        this.address = address;
-	    }
+    private LocalDateTime createdDate;
 
-	    public String getStatus() {
-	        return status;
-	    }
 
-	    public void setStatus(String status) {
-	        this.status = status;
-	    }
-	}
+    @PrePersist
+    public void onCreate() {
 
+        createdDate = LocalDateTime.now();
+
+        if(status == null) {
+            status = "ACTIVE";
+        }
+    }
+
+
+    public Long getSchoolId() {
+        return schoolId;
+    }
+
+    public void setSchoolId(Long schoolId) {
+        this.schoolId = schoolId;
+    }
+
+
+    public String getSchoolName() {
+        return schoolName;
+    }
+
+    public void setSchoolName(String schoolName) {
+        this.schoolName = schoolName;
+    }
+
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+
+    public LocalDateTime getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(LocalDateTime createdDate) {
+        this.createdDate = createdDate;
+    }
+}
